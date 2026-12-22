@@ -708,7 +708,11 @@ func TestConvert_TableEmptyCell(t *testing.T) {
 	// No cell should have nil Elements.
 	for i, row := range tb.Rows {
 		for j, cell := range row {
-			if cell.Elements == nil {
+			rc, ok := cell.(*slack.TableRichTextCell)
+			if !ok {
+				t.Fatalf("row %d col %d: expected *slack.TableRichTextCell, got %T", i, j, cell)
+			}
+			if rc.Elements == nil {
 				t.Errorf("row %d col %d: Elements should not be nil", i, j)
 			}
 		}
